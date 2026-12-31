@@ -12,7 +12,7 @@
 
 - 一个能使用自定义技能的 Muse 账号；
 - 一个又拍云账号（用来取得图片的公开 HTTPS 链接）；
-- ~~一个自己的域名，例如 `img.example.com`。正式使用需要域名已完成 ICP 备案并启用 HTTPS；~~
+- 一个自己的域名，例如 `img.example.com`，~~免费域名平台可以找我赞助，这个广告位先留着（不是）~~；
 - Node.js 18 或更高版本（只在执行上传脚本时需要）。
 
 仓库里的两个技能分别是：
@@ -71,17 +71,6 @@ publish_moments 和 image_cdn_upload 两个技能安装到
 ### 更新已安装的技能
 以后仓库更新时，把上面那句话再发一次即可。重新复制会更新技能文件，你已经填好的 .env 不在仓库里，不会被覆盖。
 
-### 手动安装（可选）
-如果你能打开 Muse 的工作区终端，也可以手动执行：
-```bash
-git clone https://github.com/shiker1996/muse-moment.git /tmp/muse-moment
-mkdir -p ~/workspace/custom-skills
-cp -R /tmp/muse-moment/skills/publish_moments /tmp/muse-moment/skills/image_cdn_upload ~/workspace/custom-skills/
-```
-然后在 Muse 里确认能检索到它们：
-```md
-请使用 muse.skill_search 查找 publish_moments 和 image_cdn_upload，并读取对应的 SKILL.md。
-```
 ## 4. 配置又拍云上传
 
 配置写在上传技能目录的 `.env` 文件里：`~/workspace/custom-skills/image_cdn_upload/.env`。新手不用打开终端，按下面分两步走。
