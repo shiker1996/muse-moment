@@ -1,8 +1,8 @@
 # muse-moment
 
-用 Muse 生成的图片发一条带图动态。这个教程会带你完成：注册又拍云并领取试用额度 → 创建免费/低成本的公开图床 → 在 Muse 中安装技能 → 上传测试图片 → 发布动态并确认手机能看到。
-
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+用 Muse 生成的图片发一条带图动态。这个教程会带你完成：领取免费域名 → 注册又拍云并领取试用额度 → 创建免费/低成本的公开图床 → 在 Muse 中安装技能 → 上传测试图片 → 发布动态并确认手机能看到。 前两步有现成的话就可以跳过，用你之前的三方cdn skill即可。
 
 > 新手建议先按本文手动发一条测试动态；跑通后，再考虑定时自动发布。
 
@@ -20,11 +20,16 @@
 - `publish_moments`：发布动态并验收系统头图；
 - `image_cdn_upload`：把本地图片上传到你的又拍云。
 
-> 免费域名注册可以在[digitalplat](https://domain.digitalplat.org/), 使用github注册绑定就能领取到一年的免费域名：
-> <img width="840" height="540" alt="image" src="https://github.com/user-attachments/assets/9ccc37ef-db09-4fdd-9ec4-38e4c1dcc63b" />
+## 1. 注册免费公开的域名
+
+muse动态需要公开的网络图片，所以要注册一个域名，免费域名注册可以在[digitalplat](https://domain.digitalplat.org/), 使用github注册绑定就能领取到一年的免费域名：
+
+<img width="840" height="540" alt="image" src="https://github.com/user-attachments/assets/9ccc37ef-db09-4fdd-9ec4-38e4c1dcc63b" />
 
 
 ## 2. 注册又拍云，领取免费试用额度
+
+这是存储muse上传图片的位置，你可以理解为qq相册。
 
 又拍云的云存储和 CDN 本身按量计费，**“免费”来自新人代金券或官网活动，不是永久免费套餐**。根据[又拍云账号与费用 FAQ](https://help.upyun.com/knowledge-base/%E8%B4%A6%E5%8F%B7%E5%8F%8A%E8%B4%B9%E7%94%A8%E7%B1%BB/)，新账号注册并提交实名认证会赠送 **61 元、有效期 1 个月**的代金券。其它活动、金额和有效期以官网/控制台为准。
 
