@@ -12,7 +12,7 @@
 
 - 一个能使用自定义技能的 Muse 账号；
 - 一个又拍云账号（用来取得图片的公开 HTTPS 链接）；
-- 一个自己的域名，例如 `img.example.com`。正式使用需要域名已完成 ICP 备案并启用 HTTPS；
+- ~~一个自己的域名，例如 `img.example.com`。正式使用需要域名已完成 ICP 备案并启用 HTTPS；~~
 - Node.js 18 或更高版本（只在执行上传脚本时需要）。
 
 仓库里的两个技能分别是：
@@ -58,39 +58,62 @@
 
 ## 3. 安装到 Muse
 
-在 Muse 的工作区终端执行：
-
-```bash
-git clone https://github.com/shiker1996/muse-moment.git
-cd muse-moment
-
-mkdir -p ~/workspace/custom-skills
-cp -R skills/publish_moments skills/image_cdn_upload ~/workspace/custom-skills/
+最简单的方式：把下面这句话原样发给你的 Muse，它会自己完成克隆、安装和验证：
+```markdown
+请克隆 https://github.com/shiker1996/muse-moment.git，把仓库 skills/ 下的
+publish_moments 和 image_cdn_upload 两个技能安装到
+~/workspace/custom-skills/（目录名保持不变），不要覆盖我已有的 .env 配置。
+装完后用 muse.skill_search 分别查找 publish_moments 和 image_cdn_upload，
+读回各自的 SKILL.md 标题，确认两个技能都能被检索到，再向我汇报。
+看到 Muse 回报两个技能都检索到了，安装就完成了。克隆下来的仓库目录只是安装来源，装完可以删除，不需要保留。
+两个技能都设置为 include_in_prompt: false：不会常驻加载，只有提到技能名或让 Muse 搜索时才会按需加载。因此以后发动态时，最好明确说「用 publish_moments」。
 ```
+### 更新已安装的技能
+以后仓库更新时，把上面那句话再发一次即可。重新复制会更新技能文件，你已经填好的 .env 不在仓库里，不会被覆盖。
 
-如果已经安装过这两个技能，可以跳过复制。
-
-在 Muse 里确认能检索到它们：
-
-```text
+### 手动安装（可选）
+如果你能打开 Muse 的工作区终端，也可以手动执行：
+```bash
+git clone https://github.com/shiker1996/muse-moment.git /tmp/muse-moment
+mkdir -p ~/workspace/custom-skills
+cp -R /tmp/muse-moment/skills/publish_moments /tmp/muse-moment/skills/image_cdn_upload ~/workspace/custom-skills/
+```
+然后在 Muse 里确认能检索到它们：
+```md
 请使用 muse.skill_search 查找 publish_moments 和 image_cdn_upload，并读取对应的 SKILL.md。
 ```
-
-两个技能都设置为 `include_in_prompt: false`：不会常驻，只有提到技能名或让 Muse 搜索时才会按需加载。因此以后发动态时，最好明确说「用 `publish_moments`」。
-
 ## 4. 配置又拍云上传
 
-进入 Muse 工作区里的上传技能目录：
+配置写在上传技能目录的 `.env` 文件里：`~/workspace/custom-skills/image_cdn_upload/.env`。新手不用打开终端，按下面分两步走。
 
-```bash
-cd ~/workspace/custom-skills/image_cdn_upload
-cp .env.example .env
-chmod 600 .env
+### 方式一：本地填好，上传给 Muse（推荐新手）
+
+在自己电脑/手机上新建一个名为 `.env` 的文本文件，按下面「完整的 .env」格式填好六个字段，然后把文件上传到 Muse 对话里，并发送：
+
+```text
+这是我填好的 .env 文件。请把它放到
+~/workspace/custom-skills/image_cdn_upload/.env，权限设为 600，
+不要把文件内容发回聊天里。放好后跑一次 --dry-run 验证配置，
+确认计划生成的图片地址正确，再向我汇报。
 ```
 
-打开这个目录里的 `.env`，填成你自己的值：
+提醒：上传的文件会经过聊天附件留存。比把密钥贴在正文里好，但不如安全填写入口干净；介意的用户请用方式二。
 
-```dotenv
+### 方式二：对话代填 + 密钥安全填写
+
+bucket 名、图片域名、prefix 这些不是秘密，直接在对话里说，让 Muse 建好文件：
+
+```text
+请帮我配置 image_cdn_upload 的 .env：bucket 是 xxx，图片域名是
+img.example.com，prefix 用 moments，region 保持 auto。
+密钥两行先留空，文件权限设为 600。建好后告诉我文件路径。
+```
+
+AccessKey ID 和 SecretAccessKey 是密钥，**不要贴在聊天正文里**：让 Muse 给你安全填写入口（密钥存进保险库，不进聊天记录），或者自己打开 `.env` 文件只补这两行后保存。
+
+完整的 `.env` 长这样（六个字段）：
+
+```bash
 UPYUN_BUCKET=你的服务名
 UPYUN_OPERATOR=你的S3_AccessKey_ID
 UPYUN_PASSWORD=你的S3_SecretAccessKey
@@ -98,8 +121,6 @@ UPYUN_DOMAIN=img.example.com
 UPYUN_S3_REGION=auto
 UPYUN_PREFIX=moments
 ```
-
-字段含义：
 
 | 字段 | 填什么 |
 | --- | --- |
@@ -110,11 +131,19 @@ UPYUN_PREFIX=moments
 | `UPYUN_S3_REGION` | 新手保持 `auto` 即可 |
 | `UPYUN_PREFIX` | 对象键前缀，例如 `moments`；只影响图片在存储桶里的路径 |
 
+填完后让 Muse 验证一次（不联网、不上传）：
+
+```text
+请用 image_cdn_upload 的上传脚本对任意一张本地图片跑一次 --dry-run，
+确认 .env 配置完整、计划生成的图片地址正确。不要把密钥内容发给我。
+```
+
 注意：
 
 - **不要把 `.env` 发给别人、上传到 GitHub、写进公开动态或长期记忆。**
-- 在 Muse 里配置时，直接用工作区的文件编辑器/终端打开并保存 `.env`，不要把密钥贴在聊天正文里。
 - `.env` 已写进 `.gitignore`；提交前检查 `git status`。
+- 手动配置也可以：`cd ~/workspace/custom-skills/image_cdn_upload && cp .env.example .env && chmod 600 .env`，然后打开文件填六个字段。
+
 
 ## 5. 上传第一张测试图
 
