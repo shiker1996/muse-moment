@@ -9,8 +9,8 @@
 | 变量 | 含义 |
 | --- | --- |
 | `UPYUN_BUCKET` | 又拍云存储桶名 |
-| `UPYUN_OPERATOR` | 操作员账号 |
-| `UPYUN_PASSWORD` | 操作员密码 |
+| `UPYUN_OPERATOR` | S3 访问凭证的 AccessKey ID（变量名沿用旧接口，不是操作员登录名） |
+| `UPYUN_PASSWORD` | 对应的 SecretAccessKey（不是登录密码） |
 | `UPYUN_DOMAIN` | 已绑定并公开可访问的图片域名，例如 `images.example.com`，不带路径 |
 | `UPYUN_S3_REGION` | 又拍云 S3 接口使用的区域，通常为 `auto` |
 | `UPYUN_PREFIX` | 对象键前缀，默认 `moments` |
