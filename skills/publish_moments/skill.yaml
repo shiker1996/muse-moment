@@ -1,0 +1,5 @@
+name: "publish_moments"
+title: "Muse 动态发布（带图）"
+description: "当用户要求在 Muse 动态（Feed）发布一张带图帖子时使用：创建、读回验收系统头图、移除正文重复图片并处理有限失败重试。"
+category: "Communication"
+include_in_prompt: false

@@ -1,0 +1,10 @@
+# Local credentials: never commit
+.env
+*.env
+!**/.env.example
+
+# Runtime and editor artifacts
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

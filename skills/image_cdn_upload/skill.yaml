@@ -1,0 +1,5 @@
+name: "image_cdn_upload"
+title: "图片上传到公开 CDN（又拍云）"
+description: "当用户要求先把一张本地图片上传到公开 HTTPS 地址时使用：通过用户自己的又拍云配置上传图片并返回直链；只负责上传，不发布动态。"
+category: "Utility"
+include_in_prompt: false
