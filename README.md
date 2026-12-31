@@ -12,13 +12,17 @@
 
 - 一个能使用自定义技能的 Muse 账号；
 - 一个又拍云账号（用来取得图片的公开 HTTPS 链接）；
-- 一个自己的域名，例如 `img.example.com`，~~免费域名平台可以找我赞助，这个广告位先留着（不是）~~；
+- 一个自己的域名，例如 `img.example.com`，~~云厂商可以找我赞助，这个广告位先留着（不是）~~；
 - Node.js 18 或更高版本（只在执行上传脚本时需要）。
 
 仓库里的两个技能分别是：
 
 - `publish_moments`：发布动态并验收系统头图；
 - `image_cdn_upload`：把本地图片上传到你的又拍云。
+
+> 免费域名注册可以在[digitalplat](https://domain.digitalplat.org/), 使用github注册绑定就能领取到一年的免费域名：
+> <img width="840" height="540" alt="image" src="https://github.com/user-attachments/assets/9ccc37ef-db09-4fdd-9ec4-38e4c1dcc63b" />
+
 
 ## 2. 注册又拍云，领取免费试用额度
 
